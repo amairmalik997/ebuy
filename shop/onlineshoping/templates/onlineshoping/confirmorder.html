@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{% static 'onlineshoping/confirmorder.css' %}" rel="stylesheet">
+</head>
+<body class="background">
+    <div class="confirmation-container">
+        <h2>Order Confirmed!</h2>
+        <p>Thank you for shopping with us. Your order has been placed successfully.</p>
+        <p>Order #{{ order.id }}: {{ order.product.productname }} — ₹{{ order.product.price }}</p>
+        
+         <div class="container">
+            <a class="btn" href="{% url 'onlineshoping:index' %}">Continue Shopping</a>
+        </div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+.background{
+    background-image: url('https://thumbs.dreamstime.com/b/d-cardboard-box-confirmed-order-tick-confirmed-order-delivery-concept-fast-delivery-concept-fast-delivery-logo-template-d-356268489.jpg');
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+   
+    background-size: cover;
+  
+    background-attachment: scroll;
+    min-height: 100vh;
+
+    margin: 0;
+
+    width: 100%;
+    
+    height: 100%; 
+}
+
+.btn{
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 5px;
+    background-color: #111111;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.btn:hover,
+.btn:focus{
+    background-color: #333333;
+    color: #ffffff;
+}

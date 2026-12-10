@@ -1,0 +1,47 @@
+{% extends 'onlineshoping/master.html' %}
+{% load static %}
+
+{% block title %}Order Summary{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'onlineshoping/ordersummary.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="topnav">
+  <h2>Order Summary</h2>
+</div>
+
+<div class="content">
+  
+    <div class="order-card mb-4">
+      <p><strong>Product Details</strong></p>
+      <h3>{{ product.productname }}</h3>
+      <p>Category: {{ product.category }}</p>
+      <h3>Price: {{ product.price }}</h3>
+      <h3>ID: {{ product.id }}</h3>
+      <p>Available: {{ product.quantity }}</p>
+
+      <p><strong>Delivery Details</strong></p>
+      <h3>Name: {{ user.firstname }} {{ user.lastname }}</h3>
+      <h3>Mobile: {{ user.mobile }}</h3>
+      <h3>Address: {{ user.address }}</h3>
+      
+    </div>
+    {% if error %}
+      <p class="alert alert-danger" role="alert">{{ error }}</p>
+    {% endif %}
+  
+  
+</div>
+
+<div class="footer1">
+  <form method="POST" action="{% url 'onlineshoping:confirmorder' %}">
+    {% csrf_token %}
+    <input type="hidden" name="product_id" value="{{ product.id }}">
+    <button type="submit" class="btn btn-primary" {% if not product.quantity %}disabled{% endif %}>
+      Confirm Order
+    </button>
+  </form>
+</div>
+{% endblock %}

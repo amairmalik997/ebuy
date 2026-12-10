@@ -1,0 +1,15 @@
+{% extends "onlineshoping/master.html" %}
+
+{% block title %}Name demo{% endblock %}
+
+{% block content %}
+<form action="" method="POST">
+    {% csrf_token %}
+    <label for="your_name">Your name:</label>
+    <input id="your_name" type="text" name="your_name" required>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+{% if name %}
+<p>Hello, {{ name }}.</p>
+{% endif %}
+{% endblock %}

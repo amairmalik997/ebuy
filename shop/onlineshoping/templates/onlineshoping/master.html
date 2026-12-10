@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ebuy{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="{% static 'onlineshoping/index.css' %}">
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body style="padding-top: 90px;">
+    <h1 class="visually-hidden">EBUY</h1>
+
+    <nav class="navbar navbar-expand-md bg-dark navbar-dark fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'onlineshoping:index' %}">
+          <img src="https://static.wikia.nocookie.net/businessempire/images/4/44/Company_ebuy.jpg/revision/latest?cb=20230222094447" height="60" width="65" alt="ebuy logo">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto align-items-md-center">
+            <li class="nav-item"><a class="nav-link" href="{% url 'onlineshoping:index' %}">Home</a></li>
+            {% if not request.session.user_id %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'onlineshoping:register' %}">Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'onlineshoping:login_view' %}">Login</a></li>
+            {% else %}
+            <li class="nav-item"><span class="nav-link text-white">Hi, {{ username }}</span></li>
+            <li class="nav-item">
+              <form method="POST" action="{% url 'onlineshoping:logout' %}">
+                {% csrf_token %}
+                <button class="nav-link btn btn-link" type="submit">Logout</button>
+              </form>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'onlineshoping:orders' %}">Orders</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      {% block content %}
+      {% endblock %}
+    </main>
+
+    <footer class="mt-5 p-4 bg-dark text-white text-center">
+      <div class="container mt-3">
+        <div class="mt-4 p-5 bg-primary text-white rounded">
+          <h1>ebuy your easy shopping site</h1>
+          <p>
+            Multiple Ways to Buy. Shoppers can purchase items immediately using Buy It Now, compete for lower prices in timed online auctions, or negotiate directly with sellers using the Best Offer feature.<br>
+            Vast Product Selection. The platform hosts over two billion active listings spanning everyday essentials, electronics, fashion, auto parts, home goods, and rare collectibles.<br>
+            Easy Account &amp; Cart Tools. Users can browse and check out as a guest or create a free account to track orders, save searches, and get price-drop alerts via a Watchlist.<br>
+            Buyer Protections. Purchases are backed by the eBay Money Back Guarantee (which covers items that don't arrive or don't match the listing) and an Authenticity Guarantee for high-value items like sneakers, watches, and handbags.<br>
+            Community Feedback. A transparent rating system lets buyers review seller reliability and past transaction scores before making a purchase.<br>
+            Selling Made Simple. Anyone can list unused items from home or run a full storefront using built-in pricing recommendations and shipping tools.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

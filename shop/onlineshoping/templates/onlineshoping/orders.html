@@ -1,0 +1,33 @@
+{% extends "onlineshoping/master.html" %}
+
+{% block title %}Your Orders{% endblock %}
+
+{% block content %}
+<h1>Your orders</h1>
+{% if value %}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Order ID</th>
+                <th scope="col">Product</th>
+                <th scope="col">Price</th>
+                <th scope="col">Order date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in value %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.product.productname }}</td>
+                <td>₹{{ order.product.price }}</td>
+                <td>{{ order.day }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>You have not placed any orders yet.</p>
+{% endif %}
+{% endblock %}

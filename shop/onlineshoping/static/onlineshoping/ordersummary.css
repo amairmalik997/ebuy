@@ -1,0 +1,22 @@
+
+.topnav {
+  overflow: hidden;
+  background-color: #333;
+  color: antiquewhite;
+}
+.content {
+  background-color: #ddd;
+  padding: 10px;
+  height: auto; 
+}
+.footer1 {
+
+  background-color: #f1f1f1;
+}
+.btn{
+    background-color: green;
+    color: aliceblue;
+    padding: 5px;
+    border: 1px solid green;
+    border-radius: 8px;
+}

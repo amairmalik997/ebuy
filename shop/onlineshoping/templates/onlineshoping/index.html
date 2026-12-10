@@ -1,0 +1,33 @@
+{% extends 'onlineshoping/master.html' %}
+{% load static %}
+
+
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="product-grid">
+  {% for x in value %}
+    <div class="card product-card">
+      <div class="product-image-frame">
+        {% if x.image %}
+          <img class="card-img-top product-image" src="{{ x.image.url }}" alt="{{ x.productname }}">
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <h4 class="card-title p-2" style="background-color: #111111; color: aliceblue;">{{ x.productname }}</h4>
+        <p class="description">Price: ₹{{ x.price }}</p>
+        <p class="description">Category: {{ x.category }}</p>
+        <p class="description">Available: {{ x.quantity }}</p>
+        <form method="POST" action="{% url 'onlineshoping:ordersummary' %}">
+          {% csrf_token %}
+          <input type="hidden" name="product_id" value="{{ x.id }}">
+          <button class="btn btn-primary" type="submit" {% if not x.quantity %}disabled{% endif %}>
+            {% if x.quantity %}Buy Now{% else %}Out of stock{% endif %}
+          </button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <p class="mt-5">No products available right now.</p>
+  {% endfor %}
+</div>
+{% endblock %}

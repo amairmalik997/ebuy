@@ -1,0 +1,32 @@
+{% extends "onlineshoping/master.html" %}
+{% load static %}
+
+{% block title %}Login Page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'onlineshoping/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="login-container text-center">
+    <img src="https://cdn-icons-png.flaticon.com/512/5087/5087579.png" height="200" width="200" alt="User Avatar">
+    <h1>USER LOGIN</h1>
+
+    <form action="{% url 'onlineshoping:login_view' %}" method="POST" class="fields">
+        {% csrf_token %}
+        <label style="font-size: 20px;" for="mobile"><b>Mobile Number:</b></label>
+        <input class="mobile" id="mobile" type="tel" name="mobile" placeholder="Enter mobile number" required>
+        <br><br><br>
+
+        <label style="font-size: 20px;" for="password"><b>Password:</b></label>
+        <input class="mobile" id="password" type="password" name="password" placeholder="Password" required>
+        <br><br>
+
+        <button class="btn" type="submit">LOGIN</button>
+    </form>
+
+    {% if error %}
+    <h4 class="text-danger mt-3">{{ error }}</h4>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'onlineshoping/master.html' %}
+{% load static %}
+
+{% block title %}Registration Page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'onlineshoping/form.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="registration-container">
+    {% if error %}
+    <p class="alert alert-danger" role="alert">{{ error }}</p>
+    {% endif %}
+    <form action="{% url 'onlineshoping:register' %}" method="POST" class="fields">
+        {% csrf_token %}
+        <label for="f_name">First Name:</label>
+        <input id="f_name" type="text" name="f_name" value="{{ form_data.f_name }}" required>
+        <br>
+
+        <label for="l_name">Last Name:</label>
+        <input id="l_name" type="text" name="l_name" value="{{ form_data.l_name }}" required>
+        <br>
+
+        <label for="mobile">Mobile No.:</label>
+        <input id="mobile" type="tel" name="mobile" value="{{ form_data.mobile }}" required>
+        <br>
+
+        <label for="password">Password:</label>
+        <input id="password" type="password" name="password" required>
+        <br>
+
+        <label for="date">Date of birth:</label>
+        <input id="date" type="date" name="date" value="{{ form_data.date }}" required>
+        <br>
+
+        <label for="address">Address:</label>
+        <input id="address" type="text" name="address" value="{{ form_data.address }}" required>
+        <br><br>
+
+        <input type="submit" value="Register">
+    </form>
+</div>
+{% endblock %}
